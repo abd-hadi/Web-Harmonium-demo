@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Harmonium</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topNav">
+    <a class="logo" href="#home">Web<span>Harmonium</span></a>
+    <nav class="navLinks">
+      <a href="#play">Play</a>
+      <a href="#how">How to Use</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="navCta" href="#play">Play Now</a>
+  </header>
+
+  <main id="home" class="app">
+    <section class="hero">
+      <p class="eyebrow">PRODUCTION WEB HARMONIUM</p>
+      <h1>Real Harmonium Feel, Cleaner Workflow</h1>
+      <p class="subtitle">
+        Web Harmonium is a one-page musical playground for practice and fun:
+        smooth keys, clean auto play, and real-song inspired presets.
+      </p>
+      <div class="heroActions">
+        <a href="#play" class="btn primary">Start Playing</a>
+        <a href="#how" class="btn ghost">How It Works</a>
+      </div>
+    </section>
+
+    <section id="play" class="panel playSection">
+      <h2>Play Keyboard</h2>
+
+      <div class="controls">
+        <button id="audioToggle" class="btn primary big">Start Audio Engine</button>
+      </div>
+
+      <div class="controls secondary">
+        <label class="inlineControl switchControl" for="reverbToggle">
+          <span>Reverb</span>
+          <button id="reverbToggle" class="miniBtn" type="button">ON</button>
+        </label>
+        <label class="inlineControl switchControl" for="autoPlayToggle">
+          <span>Auto Play</span>
+          <button id="autoPlayToggle" class="miniBtn" type="button">OFF</button>
+        </label>
+        <label class="inlineControl sliderControl" for="volumeRange">
+          <span>Volume</span>
+          <input id="volumeRange" type="range" min="0.2" max="1" step="0.01" value="0.8" />
+        </label>
+        <label class="inlineControl sliderControl" for="tempoRange">
+          Auto Tempo
+          <input id="tempoRange" type="range" min="70" max="140" step="1" value="96" />
+        </label>
+        <label class="inlineControl" for="styleSelect">
+          Auto Style
+          <select id="styleSelect">
+            <option value="gangster">Gangster</option>
+            <option value="party">Party</option>
+            <option value="relaxing" selected>Relaxing</option>
+            <option value="sleep">Sleep</option>
+            <option value="classic">Classic</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="songSection">
+        <h3>Real Songs Auto Play</h3>
+        <p class="songHint">Tap a song, then switch Auto Play ON.</p>
+        <div class="songGrid">
+          <button class="songBtn active" data-song="none" type="button">None (Use Auto Style)</button>
+          <button class="songBtn" data-song="doooron" type="button">Doooron Doooron</button>
+          <button class="songBtn" data-song="savage" type="button">Savage</button>
+          <button class="songBtn" data-song="dewane" type="button">Dewane</button>
+          <button class="songBtn" data-song="hustler" type="button">Hustler</button>
+          <button class="songBtn" data-song="fiveSeven" type="button">5 7</button>
+        </div>
+      </div>
+
+      <div class="statusRow">
+        <span id="audioState">Audio: stopped</span>
+        <span id="playingState">Mode: manual</span>
+      </div>
+
+      <section class="keyboardWrap harmoniumBody">
+        <div class="harmoniumLid"></div>
+        <div id="keyboard" class="keyboard" aria-label="Harmonium keyboard"></div>
+        <p class="footerHint">Keyboard map: White keys: Q W E R T Y U I O P [ ] \ | Black keys: 1 2 4 5 7 8 9 - =</p>
+      </section>
+    </section>
+
+    <section id="how" class="panel infoSection">
+      <h2>How to Use</h2>
+      <ol>
+        <li>Click <strong>Start Audio</strong> once.</li>
+        <li>Play keys from your keyboard in real time.</li>
+        <li>Toggle <strong>Reverb</strong> and adjust volume.</li>
+        <li>Turn on <strong>Auto Play</strong> and pick a mood style.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="panel infoSection">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Can beginners use this comfortably?</summary>
+        <p>Yes. Start with Auto Play, then try simple key patterns slowly.</p>
+      </details>
+      <details>
+        <summary>Is this good for casual singing practice?</summary>
+        <p>Yes, many users use it as a base pitch support while humming or singing.</p>
+      </details>
+      <details>
+        <summary>Can I switch between calm and energetic vibes quickly?</summary>
+        <p>Use Auto Style presets or song presets to instantly change the mood.</p>
+      </details>
+      <details>
+        <summary>Will this work for family or friends on one laptop?</summary>
+        <p>Absolutely. It is easy to use and runs in a normal browser.</p>
+      </details>
+      <details>
+        <summary>Can I host and share this publicly?</summary>
+        <p>Yes, this static page can be hosted on EC2 or any web server.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
