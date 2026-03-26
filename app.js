@@ -104,11 +104,30 @@ const SONG_AUTOPLAYS = {
     bpm: 132
   }
 };
+const SONG_DISPLAY_NAMES = {
+  doooron: "song 1",
+  savage: "song 2",
+  dewane: "song 3",
+  hustler: "song 4",
+  fiveSeven: "song 5"
+};
 
 const CHORDS_MAJOR = { I: [0, 2, 4], IV: [3, 5, 0], V: [4, 6, 1], vi: [5, 0, 2] };
 const CHORDS_MINOR = { i: [0, 2, 4], VII: [6, 1, 3], VI: [5, 0, 2] };
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
 const MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
+const SARGAM_PATTERNS = {
+  ascending: [0, 1, 2, 3, 4, 5, 6, 7],
+  doubleAscending: [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7],
+  saregamaPadanesa: [0, 1, 2, 3, 4, 5, 6, 7],
+  ascendingDescending: [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0],
+  zigzag: [0, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7],
+  triplet: [0, 1, 2, 1, 2, 3, 2, 3, 4, 3, 4, 5, 4, 5, 6, 5, 6, 7],
+  skip: [0, 2, 4, 6, 7, 5, 3, 1, 0],
+  wave: [0, 2, 4, 2, 0, 4, 7, 4, 0],
+  bounce: [0, 7, 1, 6, 2, 5, 3, 4],
+  fastRun: [0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 0, 0, 2, 4, 7, 4, 2, 0]
+};
 
 const keyVoices = new Map();
 let audioContext = null;
@@ -126,6 +145,8 @@ let autoPlaying = false;
 let autoPlayTimer = null;
 let autoPlayIndex = 0;
 let selectedSong = "none";
+let sargamPlaying = false;
+let sargamTimer = null;
 const autoPlayReleaseTimers = [];
 const autoVoices = new Set();
 const keyPressCount = new Map();
@@ -139,7 +160,11 @@ const styleSelect = document.getElementById("styleSelect");
 const audioState = document.getElementById("audioState");
 const playingState = document.getElementById("playingState");
 const keyboardEl = document.getElementById("keyboard");
-const songButtons = Array.from(document.querySelectorAll(".songBtn"));
+const songButtons = Array.from(document.querySelectorAll(".songBtn[data-song]"));
+const sargamButtons = Array.from(document.querySelectorAll(".sargamBtn"));
+const sargamStopBtn = document.getElementById("sargamStopBtn");
+const sargamTempoRange = document.getElementById("sargamTempoRange");
+const sargamStatus = document.getElementById("sargamStatus");
 
 function createKeyboardUI() {
   KEY_DEFS.forEach((def) => {
@@ -284,6 +309,7 @@ function handleNoteOn(key) {
   if (!audioStarted || !KEY_TO_FREQ[key]) return;
   if (keyVoices.has(key)) return;
   if (autoPlaying) stopAutoPlay();
+  if (sargamPlaying) stopSargam();
   keyVoices.set(key, harmoniumVoice(shiftFrequency(KEY_TO_FREQ[key]), 1));
   keyPressCount.set(key, (keyPressCount.get(key) || 0) + 1);
   setKeyActive(key, true);
@@ -312,7 +338,9 @@ function allNotesOff() {
 
 function updateStatus() {
   audioState.textContent = `Audio: ${audioStarted ? "running" : "stopped"}`;
-  const modeName = selectedSong === "none" ? (styleSelect?.value || "relaxing") : selectedSong;
+  const modeName = selectedSong === "none"
+    ? (styleSelect?.value || "relaxing")
+    : (SONG_DISPLAY_NAMES[selectedSong] || "song");
   playingState.textContent = `Mode: ${autoPlaying ? `auto (${modeName})` : "manual"}`;
   audioToggle.textContent = audioStarted ? "Audio Running" : "Start Audio";
   audioToggle.classList.toggle("on", audioStarted);
@@ -418,6 +446,59 @@ function stopAutoPlay() {
   updateStatus();
 }
 
+function stopSargam() {
+  sargamPlaying = false;
+  if (sargamTimer) clearTimeout(sargamTimer);
+  sargamTimer = null;
+  allNotesOff();
+  if (sargamStatus) sargamStatus.textContent = "Sargam: idle";
+}
+
+function playSargamPattern(patternName) {
+  const pattern = SARGAM_PATTERNS[patternName];
+  if (!pattern || !audioStarted) return;
+  stopAutoPlay();
+  stopSargam();
+  sargamPlaying = true;
+  let idx = 0;
+  const bpm = Number(sargamTempoRange?.value || 92);
+  const stepMs = Math.max(170, 60000 / bpm);
+  if (sargamStatus) sargamStatus.textContent = `Sargam: playing ${patternName}`;
+
+  const run = () => {
+    if (!sargamPlaying) return;
+    const degree = pattern[idx];
+    const freq = degreeToFrequency(degree, false, 0);
+    const voice = harmoniumVoice(freq, 0.95);
+    autoVoices.add(voice);
+    const key = nearestKeyForFrequency(freq);
+    keyPressCount.set(key, (keyPressCount.get(key) || 0) + 1);
+    setKeyActive(key, true);
+
+    autoPlayReleaseTimers.push(window.setTimeout(() => {
+      releaseVoice(voice);
+      autoVoices.delete(voice);
+      const count = Math.max((keyPressCount.get(key) || 1) - 1, 0);
+      if (count === 0) {
+        keyPressCount.delete(key);
+        setKeyActive(key, false);
+      } else {
+        keyPressCount.set(key, count);
+      }
+    }, stepMs * 0.82));
+
+    idx += 1;
+    if (idx >= pattern.length) {
+      sargamPlaying = false;
+      sargamTimer = null;
+      if (sargamStatus) sargamStatus.textContent = `Sargam: completed ${patternName}`;
+      return;
+    }
+    sargamTimer = window.setTimeout(run, stepMs);
+  };
+  run();
+}
+
 audioToggle.addEventListener("click", async () => {
   if (!audioStarted) setupAudio();
   if (audioContext?.state === "suspended") await audioContext.resume();
@@ -429,6 +510,7 @@ reverbToggle.addEventListener("click", () => {
 });
 autoPlayToggle.addEventListener("click", () => {
   if (!audioStarted) return;
+  stopSargam();
   if (autoPlaying) stopAutoPlay(); else startAutoPlay();
 });
 
@@ -477,6 +559,7 @@ songButtons.forEach((btn) => {
     songButtons.forEach((b) => b.classList.toggle("active", b === btn));
     updateStatus();
     if (!audioStarted) return;
+    stopSargam();
     if (!autoPlaying) {
       startAutoPlay();
       return;
@@ -488,6 +571,17 @@ songButtons.forEach((btn) => {
       playAutoStep();
     }
   });
+});
+
+sargamButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!audioStarted) return;
+    playSargamPattern(btn.dataset.sargam || "ascending");
+  });
+});
+
+sargamStopBtn?.addEventListener("click", () => {
+  stopSargam();
 });
 
 createKeyboardUI();

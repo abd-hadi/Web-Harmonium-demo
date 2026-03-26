@@ -12,6 +12,7 @@
     <a class="logo" href="#home">Web<span>Harmonium</span></a>
     <nav class="navLinks">
       <a href="#play">Play</a>
+      <a href="#practice">Practice</a>
       <a href="#how">How to Use</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -73,11 +74,11 @@
         <p class="songHint">Tap a song, then switch Auto Play ON.</p>
         <div class="songGrid">
           <button class="songBtn active" data-song="none" type="button">None (Use Auto Style)</button>
-          <button class="songBtn" data-song="doooron" type="button">Doooron Doooron</button>
-          <button class="songBtn" data-song="savage" type="button">Savage</button>
-          <button class="songBtn" data-song="dewane" type="button">Dewane</button>
-          <button class="songBtn" data-song="hustler" type="button">Hustler</button>
-          <button class="songBtn" data-song="fiveSeven" type="button">5 7</button>
+          <button class="songBtn" data-song="doooron" type="button">Song 1</button>
+          <button class="songBtn" data-song="savage" type="button">Song 2</button>
+          <button class="songBtn" data-song="dewane" type="button">Song 3</button>
+          <button class="songBtn" data-song="hustler" type="button">Song 4</button>
+          <button class="songBtn" data-song="fiveSeven" type="button">Song 5</button>
         </div>
       </div>
 
@@ -93,6 +94,34 @@
       </section>
     </section>
 
+    <section id="practice" class="panel infoSection">
+      <h2>Sargam Practice Studio</h2>
+      <p class="subtitle">
+        Practice structured Indian note flow with guided phrases:
+        <strong>Sa Re Ga Ma Pa Da Ni Sa</strong> and advanced loop patterns.
+      </p>
+      <div class="controls secondary">
+        <label class="inlineControl sliderControl" for="sargamTempoRange">
+          Sargam Tempo
+          <input id="sargamTempoRange" type="range" min="60" max="160" step="1" value="92" />
+        </label>
+      </div>
+      <div class="songGrid sargamGrid">
+        <button class="songBtn sargamBtn" data-sargam="ascending" type="button">Sa Re Ga Ma Pa Da Ni Sa</button>
+        <button class="songBtn sargamBtn" data-sargam="doubleAscending" type="button">Double Aroha</button>
+        <button class="songBtn sargamBtn" data-sargam="saregamaPadanesa" type="button">SaReGaMa PaDaNiSa</button>
+        <button class="songBtn sargamBtn" data-sargam="ascendingDescending" type="button">Aroha + Avaroha</button>
+        <button class="songBtn sargamBtn" data-sargam="zigzag" type="button">Zig Zag Beat</button>
+        <button class="songBtn sargamBtn" data-sargam="triplet" type="button">Triplet Flow</button>
+        <button class="songBtn sargamBtn" data-sargam="skip" type="button">Skip Notes</button>
+        <button class="songBtn sargamBtn" data-sargam="wave" type="button">Wave Pattern</button>
+        <button class="songBtn sargamBtn" data-sargam="bounce" type="button">Bounce Beat</button>
+        <button class="songBtn sargamBtn" data-sargam="fastRun" type="button">Fast Run</button>
+        <button id="sargamStopBtn" class="songBtn stopBtn" type="button">Stop Sargam</button>
+      </div>
+      <p id="sargamStatus" class="footerHint">Sargam: idle</p>
+    </section>
+
     <section id="how" class="panel infoSection">
       <h2>How to Use</h2>
       <ol>
@@ -100,6 +129,17 @@
         <li>Play keys from your keyboard in real time.</li>
         <li>Toggle <strong>Reverb</strong> and adjust volume.</li>
         <li>Turn on <strong>Auto Play</strong> and pick a mood style.</li>
+        <li>Use <strong>Sargam Practice Studio</strong> for guided daily riyaaz patterns.</li>
+      </ol>
+    </section>
+
+    <section class="panel infoSection">
+      <h2>Daily Practice Plan</h2>
+      <ol>
+        <li>Start with 3 minutes of slow Sargam at tempo 70-85.</li>
+        <li>Repeat ascending and ascending-descending patterns 5 times each.</li>
+        <li>Increase tempo by 5 and maintain note clarity.</li>
+        <li>Finish with one song auto preset and sing along for pitch stability.</li>
       </ol>
     </section>
 

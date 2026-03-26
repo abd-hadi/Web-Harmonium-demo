@@ -357,6 +357,11 @@ h2 {
   gap: 8px;
 }
 
+.sargamGrid {
+  margin-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
 .songBtn {
   border: 1px solid #4f4f4f;
   border-radius: 9px;
@@ -370,6 +375,14 @@ h2 {
 .songBtn.active {
   background: #f0f0f0;
   color: #111;
+}
+
+.stopBtn {
+  border-color: #8a4444;
+}
+
+#sargamStatus {
+  margin-top: 10px;
 }
 
 .infoSection ol {
